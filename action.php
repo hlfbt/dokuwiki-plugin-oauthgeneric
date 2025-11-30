@@ -35,6 +35,17 @@ class action_plugin_oauthgeneric extends Adapter
         $mail = DotAccess::get($result, $this->getConf('json-mail'), '');
         $grps = DotAccess::get($result, $grpdots[0], []);
 
+        $extras = [];
+        if (!empty($this->getConf('json-extras'))) {
+            foreach (explode(',', $this->getConf('json-extras')) as $extraKey) {
+                $extraKey = trim($extraKey);
+                if (empty($extraKey)) continue;
+                $extra = DotAccess::get($result, $extraKey, '');
+                if (is_null($extra)) continue;
+                $extras[$this->getServiceID() . '.' . $extraKey] = $extra;
+            }
+        }
+
         // use dot notation on each group
         if (is_array($grps) && $grpdots[1]) {
             $grps = array_map(function ($grp) use ($grpdots) {
@@ -65,7 +76,7 @@ class action_plugin_oauthgeneric extends Adapter
             $name = $user;
         }
 
-        return compact('user', 'name', 'mail', 'grps');
+        return compact('user', 'name', 'mail', 'grps', 'extras');
     }
 
     /** @inheritdoc */

@@ -18,6 +18,7 @@ $meta['json-user'] = array('string');
 $meta['json-name'] = array('string');
 $meta['json-mail'] = array('string');
 $meta['json-grps'] = array('string');
+$meta['json-extras'] = array('string');
 
 $meta['label'] = array('string');
 $meta['color'] = array('string');

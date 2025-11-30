@@ -18,6 +18,7 @@ $conf['json-user'] = '';
 $conf['json-name'] = '';
 $conf['json-mail'] = '';
 $conf['json-grps'] = '';
+$conf['json-extras'] = '';
 
 $conf['label'] = 'OAuth';
 $conf['color'] = '#333333';
