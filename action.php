@@ -40,7 +40,7 @@ class action_plugin_oauthgeneric extends Adapter
             foreach (explode(',', $this->getConf('json-extras')) as $extraKey) {
                 $extraKey = trim($extraKey);
                 if (empty($extraKey)) continue;
-                $extra = DotAccess::get($result, $extraKey, '');
+                $extra = DotAccess::get($result, $extraKey);
                 if (is_null($extra)) continue;
                 $extras[$this->getServiceID() . '.' . $extraKey] = $extra;
             }
