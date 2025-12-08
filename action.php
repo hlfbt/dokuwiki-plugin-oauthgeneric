@@ -1,6 +1,7 @@
 <?php
 
 use dokuwiki\plugin\oauth\Adapter;
+use dokuwiki\plugin\oauth\UserExtrasManager;
 use dokuwiki\plugin\oauthgeneric\DotAccess;
 use dokuwiki\plugin\oauthgeneric\Generic;
 
@@ -76,7 +77,13 @@ class action_plugin_oauthgeneric extends Adapter
             $name = $user;
         }
 
-        return compact('user', 'name', 'mail', 'grps', 'extras');
+        return array(
+            "user" => $user,
+            "name" => $name,
+            "mail" => $mail,
+            "grps" => $grps,
+            UserExtrasManager::USER_EXTRAS_KEY => $extras
+        );
     }
 
     /** @inheritdoc */
