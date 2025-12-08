@@ -21,6 +21,8 @@ $lang['json-mail'] = 'Access to the user email in dot notation';
 $lang['json-grps'] = 'Access to the user groups in dot notation';
 $lang['json-extras'] = 'Additional claims in dot notation to be attached to a users extra fields (optional, comma separated)';
 
+$lang['debug-userinfo'] = 'Enable debug logging of user info as returned by the OAuth provider';
+
 $lang['label'] = 'Label to display on the login button';
 $lang['color'] = 'Color to use with the login button';
 

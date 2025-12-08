@@ -1,5 +1,6 @@
 <?php
 
+use dokuwiki\Logger;
 use dokuwiki\plugin\oauth\Adapter;
 use dokuwiki\plugin\oauth\UserExtrasManager;
 use dokuwiki\plugin\oauthgeneric\DotAccess;
@@ -35,6 +36,10 @@ class action_plugin_oauthgeneric extends Adapter
         $name = DotAccess::get($result, $this->getConf('json-name'), '');
         $mail = DotAccess::get($result, $this->getConf('json-mail'), '');
         $grps = DotAccess::get($result, $grpdots[0], []);
+
+        if ($this->getConf('debug-userinfo')) {
+            Logger::debug('Received user info from OAuth provider:', $result);
+        }
 
         $extras = [];
         if (!empty($this->getConf('json-extras'))) {

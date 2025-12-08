@@ -20,5 +20,7 @@ $conf['json-mail'] = '';
 $conf['json-grps'] = '';
 $conf['json-extras'] = '';
 
+$conf['debug-userinfo'] = 0;
+
 $conf['label'] = 'OAuth';
 $conf['color'] = '#333333';

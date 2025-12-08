@@ -20,5 +20,7 @@ $meta['json-mail'] = array('string');
 $meta['json-grps'] = array('string');
 $meta['json-extras'] = array('string');
 
+$meta['debug-userinfo'] = array('onoff');
+
 $meta['label'] = array('string');
 $meta['color'] = array('string');
